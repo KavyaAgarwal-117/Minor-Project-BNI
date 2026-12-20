@@ -17,7 +17,7 @@ const LoginSchema = Yup.object().shape({
     .min(8, "must contain atleast 8 characters"),
 });
 
-const login = () => {
+const Login = () => {
     
     const router = useRouter();
 
@@ -59,7 +59,7 @@ const login = () => {
               Login
             </h3>
             <p className="mt-2 text-sm text-gray-600">
-              Don't have an account yet?
+              Don&apos;t have an account yet?
               <a
                 className="text-blue-600 decoration-2 hover:underline focus:outline-hidden focus:underline font-medium"
                 href="/signup"
@@ -223,4 +223,4 @@ const login = () => {
   );
 };
 
-export default login;
+export default Login;

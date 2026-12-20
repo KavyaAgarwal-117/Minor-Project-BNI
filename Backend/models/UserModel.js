@@ -6,6 +6,7 @@ const mySchema = new Schema(
     email: { type: String, unique: true },
     password: { type: String, require: true },
     city: { type: String, default: "Unknown" },
+    role: { type: String, enum: ["user", "admin"], default: "user" },
   },
   { timestamps: true },
 );

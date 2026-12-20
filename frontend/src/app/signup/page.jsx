@@ -4,8 +4,6 @@ import { useFormik } from "formik";
 import React from "react";
 import toast from "react-hot-toast";
 import * as Yup from "yup";
-import { DotSpinner } from "ldrs/react";
-import "ldrs/react/DotSpinner.css";
 import { useRouter } from "next/navigation";
 
 const SignupSchema = Yup.object().shape({
@@ -301,7 +299,26 @@ const Signup = () => {
                 className="w-full py-3 px-4 inline-flex justify-center items-center gap-x-2 text-sm font-medium rounded-lg bg-blue-600 border border-transparent text-white hover:bg-blue-700 focus:outline-hidden focus:bg-blue-700 disabled:opacity-50 disabled:pointer-events-none"
               >
                 {signupForm.isSubmitting ? (
-                  <DotSpinner size="30" speed="0.9" color="white" />
+                  <svg
+                    className="animate-spin h-5 w-5 text-white"
+                    xmlns="http://www.w3.org/2000/svg"
+                    fill="none"
+                    viewBox="0 0 24 24"
+                  >
+                    <circle
+                      className="opacity-25"
+                      cx="12"
+                      cy="12"
+                      r="10"
+                      stroke="currentColor"
+                      strokeWidth="4"
+                    />
+                    <path
+                      className="opacity-75"
+                      fill="currentColor"
+                      d="M4 12a8 8 0 018-8v8H4z"
+                    />
+                  </svg>
                 ) : (
                   "Sign Up"
                 )}

@@ -1,6 +1,9 @@
 const express = require("express");
 const UserRouter = require("./routers/UserRouter");
 const CircleRouter = require("./routers/CircleRouter");
+const MeetingRouter = require("./routers/MeetingRouter");
+const NotificationRouter = require("./routers/NotificationRouter");
+const AdminRouter = require("./routers/AdminRouter");
 
 const cors = require("cors");
 require("./connection");
@@ -18,6 +21,9 @@ app.use(
 app.use(express.json());
 app.use("/user", UserRouter);
 app.use("/circle", CircleRouter);
+app.use("/meeting", MeetingRouter);
+app.use("/notification", NotificationRouter);
+app.use("/admin", AdminRouter);
 
 //endpoint or route
 app.get("/", (req, res) => {

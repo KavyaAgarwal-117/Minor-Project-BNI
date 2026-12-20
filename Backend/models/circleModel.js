@@ -2,12 +2,13 @@ const { Schema, model, Types } = require("mongoose");
 
 const mySchema = new Schema(
   {
-    name: { type: String, require: true },
-    description: { type: String, require: true },
-    admin: { type: Types.ObjectId, ref: "users" },
-    members: { type: Array, default: [] },
+    name: { type: String, required: true },
+    description: { type: String, required: true },
+    admin: { type: Types.ObjectId, ref: "users", required: true },
+    members: [{ type: Types.ObjectId, ref: "users" }],
   },
   { timestamps: true },
 );
 
 module.exports = model("circle", mySchema);
+

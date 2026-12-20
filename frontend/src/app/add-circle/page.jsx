@@ -1,4 +1,4 @@
-﻿"use client";
+"use client";
 import axios from "axios";
 import { useFormik } from "formik";
 import { useRouter } from "next/navigation";
@@ -40,10 +40,15 @@ const AddCircle = () => {
           { ...values, admin: payload?._id },
           { headers: { Authorization: `Bearer ${token}` } }
         )
-        .then(() => {
+        .then((res) => {
           resetForm();
           toast.success("Circle created successfully!");
-          router.push("/browse-circle");
+          const newCircleId = res.data?._id;
+          if (newCircleId) {
+            router.push(`/circle/${newCircleId}`);
+          } else {
+            router.push("/browse-circle");
+          }
         })
         .catch((err) => {
           console.error(err);
