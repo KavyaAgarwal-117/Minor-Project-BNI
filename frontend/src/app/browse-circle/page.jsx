@@ -181,7 +181,7 @@ const BrowseCircle = () => {
 
                   {/* Footer */}
                   <div className="mt-5 flex items-center justify-between gap-2">
-                    <span className="text-xs text-gray-400">
+                    <span className="text-xs text-blue-500">
                       {new Date(circle.createdAt).toLocaleDateString("en-IN", {
                         day: "numeric",
                         month: "short",
