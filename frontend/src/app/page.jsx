@@ -74,9 +74,6 @@ const Home = () => {
             <a href="#how-it-works" className="hover:text-blue-600 transition-colors">
               How It Works
             </a>
-            <a href="#preview" className="hover:text-blue-600 transition-colors">
-              Live Preview
-            </a>
             <a href="#faq" className="hover:text-blue-600 transition-colors">
               FAQ
             </a>
